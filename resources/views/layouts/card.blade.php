@@ -4,7 +4,7 @@ if ($products && is_array($products)) {
     foreach ($products as $product) {
 ?>
      <div class="product-card">
-         <img src="<?php echo htmlspecialchars($product['image']); ?>" alt="<?php echo htmlspecialchars($product['title']); ?>" class="product-image">
+         <img src="<?php echo htmlspecialchars($product['url_image']); ?>" alt="<?php echo htmlspecialchars($product['title']); ?>" class="product-image">
 
          <div class="product-title">
              <?php echo htmlspecialchars($product['title']); ?>
@@ -15,12 +15,12 @@ if ($products && is_array($products)) {
          </div>
 
          <div class="category">
-             Категория: <?php echo htmlspecialchars($product['category']); ?>
+             Категория: <?php echo htmlspecialchars($product['category_name']); ?>
          </div>
 
          <div class="rating">
-             <?php echo htmlspecialchars($product['rating']['rate']); ?>
-             (<?php echo htmlspecialchars($product['rating']['count']); ?> отзывов)
+             <?php echo htmlspecialchars($product['rate']); ?>
+             (<?php echo htmlspecialchars($product['count']); ?> отзывов)
          </div>
          
      </div>
