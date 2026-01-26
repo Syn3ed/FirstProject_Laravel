@@ -13,7 +13,7 @@ return new class extends Migration
         $table->string('url_image'); 
         $table->string('title'); 
         $table->float('price'); 
-        $table->unsignedBigInteger('id_category'); 
+        $table->integer('id_category'); 
         $table->float('rate'); 
         $table->integer('count'); 
         $table->timestamps();
