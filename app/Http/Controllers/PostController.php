@@ -11,21 +11,21 @@ class PostController extends Controller
 
     public function index()
     {
-        $posts = Post::all_post();
+        $posts = Post::all();
         return view('posts', compact("posts"));
     }
 
 
     public function create(Request $request)
     {
-        Post::create_post($request);
-        $posts = Post::all_post();
-
-        $html = view('partials.PostsAjaxList', compact('posts'))->render();
+        $post = Post::create_post($request);
+        $posts = Post::all();
+        // $posts->content;
 
         return response()->json([
             'success' => true,
-            'html' => $html
+            'posts' => $post,
+            'message' => 'Пост успешно создан'
         ]);
     }
 

@@ -20,7 +20,7 @@
 
 <div class="posts" id="posts-container">
     @foreach ($posts as $post)
-        <div class="product-card">
+        <div class="product-card" id="post-{{ $post->id }}">
             <div class="post-title">
                 {{ $post->title }}
             </div>
@@ -35,6 +35,8 @@
         </div>
     @endforeach
 </div>
+{{-- селекторы jquery, события  --}}
+
 
 
 <script>
@@ -58,21 +60,40 @@
                     content: contentValue
                 },
                 success: function(response) {
-                    console.log('Успех:', response);
-                    container.empty();
-                    $('#posts-container').prepend(response.html);
+
+                    console.log('Успех:', response.posts.id);
                     $('#postTitle').val('');
                     $('#postContent').val('');
+                    console.log('Успех:', response.posts);
+                    if (response.posts) {
+                        let newPostHtml = '';
+                        newPostHtml = `
+                                <div class="product-card" >
+                                    <div class="post-title">
+                                        ${response.posts.title}
+                                    </div>
+                                    <div class="category">
+                                        ${response.posts.content}
+                                    </div>
+                                   <div class="delete-form">
+                                       <button type="button" class="delete-btn" data-id="${response.posts.id}">
+                                        Удалить
+                                       </button>
+                                  </div>
+                                </div>
+                            `;
+                        $('#posts-container').append(newPostHtml);
+                    }
                 },
-                
+
 
             });
         });
 
 
-      
 
-        $('.delete-btn').on('click', function() {
+
+        $(document).on('click', '.delete-btn', function() {
             let postId = $(this).data('id');
             let postCard = $(this).closest('.product-card');
             console.log(postId)
@@ -89,6 +110,10 @@
                     console.log('Успех:', response);
                     postCard.remove();
                 },
+                error: function(xhr, status, error) {
+                console.error('Error:', error);
+                console.error('Response:', xhr.responseText);
+            }
             });
 
 
