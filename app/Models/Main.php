@@ -13,6 +13,5 @@ class Main extends Model
             ->get()
             ->toArray();
         return $products;
-
     }
 }

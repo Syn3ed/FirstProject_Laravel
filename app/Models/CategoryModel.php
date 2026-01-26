@@ -16,8 +16,6 @@ class CategoryModel extends Model
             ->get()
             ->toArray();
         return $products;
-        // return DB::table("categories")->where('name_category', "$data");
-        // return  json_decode(file_get_contents("https://fakestoreapi.com/products/category/$data"), true);
 
     }
 }
