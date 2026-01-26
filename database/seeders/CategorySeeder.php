@@ -22,7 +22,6 @@ class CategorySeeder extends Seeder
             ];
         }
 
-        // Массовая вставка
         DB::table('categories')->insert($data);
     }
 }
