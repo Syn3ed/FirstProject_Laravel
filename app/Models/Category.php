@@ -9,4 +9,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Category extends Model
 {
    use SoftDeletes;
+
+    public function product(){
+        return  $this->hasMany(Product::class,'id_category','id');
+    }
+
 }

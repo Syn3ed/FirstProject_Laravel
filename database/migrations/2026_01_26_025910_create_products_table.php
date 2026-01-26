@@ -19,6 +19,8 @@ return new class extends Migration
         $table->timestamps();
         $table->softDeletes();
         
+        $table->index('id_category');
+
         $table->foreign('id_category')
               ->references('id')
               ->on('categories')

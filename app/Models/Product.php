@@ -8,4 +8,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Product extends Model
 {
     use SoftDeletes;
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class, 'id_category','id');
+    }
 }
