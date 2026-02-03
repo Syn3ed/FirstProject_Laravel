@@ -18,9 +18,9 @@ class ProductsSeeder extends Seeder
         $dataCategory = [];
 
         foreach ($categories as $category) {
-            $dataCategory[$category->name_category] = [
+            $dataCategory[$category->name] = [
                 'id' => $category->id,
-                'name_category' => $category->name_category
+                'name' => $category->name
             ];
         }
 
@@ -33,7 +33,7 @@ class ProductsSeeder extends Seeder
                 'url_image' => $product['image'],
                 'title' => $product['title'],
                 'price' => $product['price'],
-                'id_category' =>  $dataCategory[$product['category']]['id'],
+                'category_id' =>  $dataCategory[$product['category']]['id'],
                 'rate' => $product['rating']['rate'],
                 'count' => $product['rating']['count']
             ];

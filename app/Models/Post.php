@@ -7,26 +7,19 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Http\Request;
 use PDO;
 /*
-* @proerty str $content
+* @property int id
+* @property string title
+* @property string content
+* @property DateTime delete_at
+* @property DateTime created_at
+* @property DateTime updated_at
 */
+
 class Post extends Model
 {
     
     use SoftDeletes;
 
     protected $guarded = [];
-
-    // use DTO
-    public static function create_post($request)
-    {
-        return Post::create([
-            'title' => $request->title,
-            'content' => $request->content,
-        ]);
-    }
-
-    public static function delete_post($id)
-    {
-        Post::find(id: $id)->delete();
-    }
+    
 }

@@ -15,7 +15,7 @@ if ($products && is_array($products)) {
          </div>
 
          <div class="category">
-             Категория: <?php echo htmlspecialchars($product['category_name']); ?>
+             Категория: <?php echo htmlspecialchars($product['category']['name']); ?>
          </div>
 
          <div class="rating">

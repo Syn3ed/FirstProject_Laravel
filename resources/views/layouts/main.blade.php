@@ -22,13 +22,13 @@
                             <li class="dropdown">
                                 <a href="{{ route('main') }}" class="dropdown-toggle">Категории</a>
                                 <ul class="dropdown-content">
-                                    <li><a href="{{ route('category.get_products', 'electronics') }}">Электроника</a>
+                                    <li><a href="{{ route('category.get_products', '1') }}">Электроника</a>
                                     </li>
-                                    <li><a href="{{ route('category.get_products', "men's%20clothing") }}">Мужская
+                                    <li><a href="{{ route('category.get_products', "3") }}">Мужская
                                             одежда</a></li>
-                                    <li><a href="{{ route('category.get_products', "women's%20clothing") }}">Женская
+                                    <li><a href="{{ route('category.get_products', "4") }}">Женская
                                             одежда</a></li>
-                                    <li><a href="{{ route('category.get_products', 'jewelery') }}">Бижутерия</a>
+                                    <li><a href="{{ route('category.get_products', '2') }}">Бижутерия</a>
                                     </li>
                                 </ul>
                             </li>

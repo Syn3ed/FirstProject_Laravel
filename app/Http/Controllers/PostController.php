@@ -18,9 +18,11 @@ class PostController extends Controller
 
     public function create(Request $request)
     {
-        $post = Post::create_post($request);
+        $post = Post::create([
+            'title' => $request->title,
+            'content' => $request->content,
+        ]);
         $posts = Post::all();
-        // $posts->content;
 
         return response()->json([
             'success' => true,
@@ -31,7 +33,7 @@ class PostController extends Controller
 
     public function delete(Request $request)
     {
-        Post::delete_post($request->id);
+        Post::find(id: $request->id)->delete();
         return response()->json([
             'success' => true,
             'message' => $request->id

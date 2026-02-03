@@ -13,15 +13,15 @@ return new class extends Migration
         $table->string('url_image'); 
         $table->string('title'); 
         $table->float('price'); 
-        $table->unsignedBigInteger('id_category'); 
+        $table->unsignedBigInteger('category_id'); 
         $table->float('rate'); 
         $table->integer('count'); 
         $table->timestamps();
         $table->softDeletes();
         
-        $table->index('id_category');
+        $table->index('category_id');
 
-        $table->foreign('id_category')
+        $table->foreign('category_id')
               ->references('id')
               ->on('categories')
               ->onDelete('cascade'); 

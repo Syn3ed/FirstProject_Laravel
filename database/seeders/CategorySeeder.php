@@ -18,7 +18,7 @@ class CategorySeeder extends Seeder
         $data = [];
         foreach ($categories as $categoryName) {
             $data[] = [
-                'name_category' => $categoryName,
+                'name' => $categoryName,
             ];
         }
 
